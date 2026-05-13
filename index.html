@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="description" content="經典貪吃蛇遊戲 - PWA 離線可玩">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="貪吃蛇">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <title>貪吃蛇</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐍 貪吃蛇</h1>
+            <div class="score-board">
+                <div class="score">分數: <span id="score">0</span></div>
+                <div class="high-score">最高: <span id="highScore">0</span></div>
+            </div>
+        </header>
+
+        <div class="game-wrapper">
+            <canvas id="gameCanvas" width="400" height="400"></canvas>
+            <div id="gameOverlay" class="overlay">
+                <div class="overlay-content">
+                    <h2 id="overlayTitle">準備好了嗎？</h2>
+                    <p id="overlayMessage">按方向鍵或觸控開始遊戲</p>
+                    <button id="startBtn" class="btn">開始遊戲</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="btnUp" class="control-btn">⬆️</button>
+            <div class="controls-row">
+                <button id="btnLeft" class="control-btn">⬅️</button>
+                <button id="btnDown" class="control-btn">⬇️</button>
+                <button id="btnRight" class="control-btn">➡️</button>
+            </div>
+        </div>
+
+        <div class="settings">
+            <label>
+                速度:
+                <select id="speedSelect">
+                    <option value="200">慢</option>
+                    <option value="150" selected>普通</option>
+                    <option value="100">快</option>
+                    <option value="50">極快</option>
+                </select>
+            </label>
+            <button id="resetScore" class="btn-small">重置最高分</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js')
+                .then(() => console.log('Service Worker 已註冊'))
+                .catch(err => console.log('Service Worker 註冊失敗:', err));
+        }
+    </script>
+</body>
+</html>
